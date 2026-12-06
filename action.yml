@@ -21,7 +21,7 @@ runs:
 
     - id: release-info
       name: Fetch latest sdk url
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       with:
         github-token: ${{ github.token }}
         retries: 3
@@ -49,7 +49,7 @@ runs:
 
     - name: Restore sdk.tar.zst from cache
       id: cache-sdk
-      uses: actions/cache/restore@v5
+      uses: actions/cache/restore@v6
       with:
         path: ${{ fromJSON(steps.release-info.outputs.result).sdkDownloadPath }}
         key: ${{ fromJSON(steps.release-info.outputs.result).cacheKey }}
@@ -62,7 +62,7 @@ runs:
     - name: Save sdk.tar.zst to cache
       if: steps.cache-sdk.outputs.cache-hit != 'true'
       id: cache-sdk-save
-      uses: actions/cache/save@v5
+      uses: actions/cache/save@v6
       with:
         path: ${{ fromJSON(steps.release-info.outputs.result).sdkDownloadPath }}
         key: ${{ fromJSON(steps.release-info.outputs.result).cacheKey }}
